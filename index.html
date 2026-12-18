@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem("ramelano-theme");
+        var language = localStorage.getItem("ramelano-lang");
+        if (theme === "light" || theme === "dark") {
+          document.documentElement.setAttribute("data-theme", theme);
+        }
+        if (language === "en" || language === "tr") {
+          document.documentElement.lang = language;
+        }
+      } catch (error) {}
+    })();
+  </script>
+  <title>ramelano — Linux, ağ ve güvenlik</title>
+  <meta id="meta-desc" name="description" content="ramelano portföyü: Linux sistem yönetimi, ağ, siber güvenlik, web geliştirme ve herkese açık projeler.">
+  <meta name="author" content="ramelano">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://ramelano.github.io/">
+  <meta id="og-title" property="og:title" content="ramelano — Linux, ağ ve güvenlik">
+  <meta id="og-desc" property="og:description" content="ramelano portföyü: Linux sistem yönetimi, ağ, siber güvenlik, web geliştirme ve herkese açık projeler.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ramelano.github.io/">
+  <meta id="og-locale" property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta id="twitter-desc" name="twitter:description" content="ramelano portföyü: Linux sistem yönetimi, ağ, siber güvenlik, web geliştirme ve herkese açık projeler.">
+  <link id="favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%230b0d10%22%2F%3E%3Cpath%20fill%3D%22%23e2a85a%22%20d%3D%22M10%208h8.4c3.3%200%205.5%201.9%205.5%204.7%200%202.1-1.2%203.7-3.1%204.4L24.2%2024h-3.9l-3.2-6.2H13.6V24H10V8zm3.6%203.1v3.4h4c1.3%200%202.1-.6%202.1-1.7s-.8-1.7-2.1-1.7h-4z%22%2F%3E%3C%2Fsvg%3E">
+  <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "name": "ramelano",
+    "url": "https://ramelano.github.io/",
+    "inLanguage": ["tr", "en"],
+    "mainEntity": {
+      "@type": "Person",
+      "name": "ramelano",
+      "url": "https://github.com/ramelano",
+      "sameAs": ["https://github.com/ramelano"]
+    }
+  }
+  </script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow" viewBox="0 0 16 16">
+      <path d="M3.5 12.5 L12.5 3.5 M6 3.5 h6.5 V10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M15.5 3.5a8 8 0 1 0 5 12.5A7 7 0 0 1 15.5 3.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
+  <a class="skip" href="#main" data-i18n="skip">İçeriğe geç</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">
+        <span class="mark" aria-hidden="true">R</span>
+        <span>ramelano</span>
+      </a>
+      <nav class="nav" data-i18n-aria="nav.label" aria-label="Sayfa bölümleri">
+        <a href="#skills" data-i18n="nav.skills">Yetenekler</a>
+        <a href="#projects" data-i18n="nav.projects">Projeler</a>
+        <a href="#focus" data-i18n="nav.certs">Sertifikalar</a>
+        <a href="#contact" data-i18n="nav.contact">İletişim</a>
+      </nav>
+      <div class="controls">
+        <div class="lang" role="group" data-i18n-aria="lang.group" aria-label="Dil">
+          <button type="button" data-lang="tr" aria-pressed="true">TR</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-pressed="false" aria-label="Açık temaya geç">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sun"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-moon"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="kicker" data-i18n="hero.kicker">Herkese açık portföy</p>
+          <h1>ramelano</h1>
+          <p class="role" data-i18n="hero.role">Sistem, ağ ve güvenlik odaklı geliştirici</p>
+          <p class="lede" data-i18n="hero.lede">Linux sistemleri, ağ servisleri ve savunma odaklı sıkılaştırma üzerine çalışıyorum. Küçük, anlaşılır araçlar ve web uygulamaları yazıyorum.</p>
+          <div class="actions">
+            <a class="btn btn-solid" href="https://github.com/ramelano" target="_blank" rel="me noopener noreferrer">
+              <span data-i18n="hero.github">GitHub profili</span>
+              <span class="sr-only" data-i18n="action.newtab"> (yeni sekmede açılır)</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+            <a class="btn btn-line" href="#projects">
+              <span data-i18n="hero.projects">Projelere bak</span>
+            </a>
+          </div>
+        </div>
+        <aside class="panel" data-i18n-aria="panel.label" aria-label="Profil özeti">
+          <p class="panel-bar"><span>ramelano</span><span>profile</span></p>
+          <dl>
+            <div class="panel-row">
+              <dt data-i18n="panel.linux">linux</dt>
+              <dd>Debian · systemd · Bash</dd>
+            </div>
+            <div class="panel-row">
+              <dt data-i18n="panel.net">ağ</dt>
+              <dd>Nginx · OpenSSH · WireGuard</dd>
+            </div>
+            <div class="panel-row">
+              <dt data-i18n="panel.sec">güvenlik</dt>
+              <dd>fail2ban · Nmap · Wireshark</dd>
+            </div>
+            <div class="panel-row">
+              <dt data-i18n="panel.soft">yazılım</dt>
+              <dd>Python · TypeScript · React</dd>
+            </div>
+            <div class="panel-row">
+              <dt data-i18n="panel.design">tasarım</dt>
+              <dd>Photoshop · Illustrator · After Effects</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="index" aria-hidden="true">01</p>
+          <div>
+            <h2 data-i18n="skills.title">Yetenekler</h2>
+            <p data-i18n="skills.lede">Kategori seçin. Araçlar, komut satırındaki adlarıyla duruyor.</p>
+          </div>
+        </header>
+        <div id="filters" class="filters" role="toolbar" data-i18n-aria="filters.label" aria-label="Yetenek kategorileri">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true" aria-controls="skill-root" data-i18n="filters.all">Tümü</button>
+          <button type="button" class="filter-btn" data-filter="linux" aria-pressed="false" aria-controls="skill-root" data-i18n="filters.linux">Linux &amp; Sistem</button>
+          <button type="button" class="filter-btn" data-filter="net" aria-pressed="false" aria-controls="skill-root" data-i18n="filters.net">Ağ &amp; Sunucu</button>
+          <button type="button" class="filter-btn" data-filter="sec" aria-pressed="false" aria-controls="skill-root" data-i18n="filters.sec">Siber Güvenlik</button>
+          <button type="button" class="filter-btn" data-filter="soft" aria-pressed="false" aria-controls="skill-root" data-i18n="filters.soft">Yazılım &amp; Web</button>
+          <button type="button" class="filter-btn" data-filter="design" aria-pressed="false" aria-controls="skill-root" data-i18n="filters.design">Tasarım</button>
+        </div>
+        <p id="filter-status" class="sr-only" aria-live="polite" data-i18n="filter.status.all">Tüm yetenek kategorileri gösteriliyor</p>
+        <div id="skill-root">
+          <section class="skill-cat" data-skill-cat="linux">
+            <div class="cat-head">
+              <h3 data-i18n="cat.linux">Linux ve sistem yönetimi</h3>
+              <p data-i18n="cat.linux.lede">Dağıtımlar, kabuk, kullanıcılar, depolama, servisler, paketler ve loglar.</p>
+            </div>
+            <div class="skill-grid">
+              <article class="skill-card">
+                <h4 data-i18n="g.dist">Dağıtımlar</h4>
+                <ul class="chips">
+                  <li>Debian</li>
+                  <li>Ubuntu</li>
+                  <li>Parrot OS</li>
+                  <li>Kali</li>
+                  <li>Arch</li>
+                  <li>Manjaro</li>
+                  <li>Fedora</li>
+                  <li>CentOS</li>
+                </ul>
+              </article>
+              <article class="skill-card">
+                <h4 data-i18n="g.bash">Bash betikleme</h4>
+                <ul class="chips">
+                  <li>if/else</li>
+                  <li data-i18n="chip.loops">döngüler</li>
+                  <li data-i18n="chip.functions">fonksiyonlar</li>
+                  <li>cron</li>
+                  <li>pipe</li>
+                  <li data-i18n="chip.redir">yönlendirme</li>
+                </ul>
+              </article>
+              <article class="skill-card">
+                <h4 data-i18n="g.text">Metin işleme</h4>
+                <ul class="chips">
+                  <li>sed</li>
+                  <li>awk</li>
+                  <li>grep</li>
+                  <li>cut</li>
+                  <li>xargs</li>
+                </ul>
+              </article>
+              <article class="skill-card">
+                <h4 data-i18n="g.users">Kullanıcı ve sudoers</h4>
+                <ul class="chips">
+                  <li>adduser</li>
+                  <li>usermod</li>
+                  <li>groupadd</li>
+                  <li>passwd</li>
+                  <li>chage</li>
+                  <li>sudoers</li>
+                </ul>
+              </article>
+              <article class="skill-card">
+                <h4 data-i18n="g.fs">Dosya sistemleri ve depolama</h4>
+                <ul class="chips">
+                  <li>ext4</li>
+                  <li>XFS</li>
+                  <li>LVM</li>
+                  <li>fstab</li>
+                  <li>mount</li>
+                  <li>umount</li>
+                  <li>fdisk</li>
+                  <li>parted</li>
+                  <li>lsblk</li>
+                  <li>df</li>
+                  <li>du</li>
+                </ul>
+              </article>
+              <article class="skill-card">
+                <h4 data-i18n="g.proc">Servis ve süreç</h4>
+                <ul class="chips">
+                  <li>systemd</li>
+                  <li>systemctl</li>
+                  <li>journalctl</li>
+                  <li>ps</li>
+                  <li>top</li>
+                  <li>htop</li>
+                  <li>kill</li>
+                  <li>nice</li>
+                  <li>renice</li>
+                </ul>
+              </article>
+              <article class="skill-card">
+                <h4 data-i18n="g.pkg">Paket yönetimi</h4>
+                <ul class="chips">
+                  <li>apt</li>
+                  <li>dpkg</li>
+                  <li>pacman</li>
+                  <li>yay</li>
+                  <li>dnf</li>
+                  <li>rpm</li>
+                  <li>snap</li>
+                </ul>
+              </article>
+              <article class="skill-card">
+                <h4 data-i18n="g.logs">Log analizi</h4>
+                <ul class="chips">
+                  <li>syslog</li>
+                  <li>dmesg</li>
+                  <li>auth.log</li>
+                  <li>kern.log</li>
+                  <li>logrotate</li>
+                </ul>
+              </article>
+              <article class="skill-card">
+                <h4 data-i18n="g.term">Terminal ve editörler</h4>
+                <ul class="chips">
+                  <li>Vim</li>
+                  <li>Nano</li>
+                  <li>Zsh</li>
+                  <li>tmux</li>
+                  <li>screen</li>
+                  <li>GNOME Terminal</li>
+                </ul>
+              </article>
+            </div>
+          </section>
+
+          <section class="skill-cat" data-skill-cat="net">
+            <div class="cat-head">
+              <h3 data-i18n="cat.net">Ağ, sunucu ve uzaktan erişim</h3>
+              <p data-i18n="cat.net.lede">Protokoller, tanı, güvenlik duvarı, VPN, SSH, web sunucuları, izleme ve yedekleme.</p>
+            </div>
+            <div class="skill-grid">
+              <article class="skill-card">
+                <h4 data-i18n="g.proto">Protokoller ve segmentasyon</h4>
+                <ul class="chips">
+                  <li>TCP/IP</li>
+                  <li>DNS</li>
+                  <li>DHCP</li>
+                  <li>NAT</li>
+                  <li data-i18n="chip.routing">temel yönlendirme</li>
+                  <li data-i18n="chip.ports">port yönetimi</li>
+                  <li data-i18n="chip.seg">ağ segmentasyonu</li>
+                  <li data-i18n="chip.iso">kullanıcı izolasyonu</li>
+                </ul>
+              </article>
+              <article class="skill-card">
+                <h4 data-i18n="g.diag">Ağ tanı</h4>
+                <ul class="chips">
+                  <li>ip</li>
+                  <li>ss</li>
+                  <li>netstat</li>
+                  <li>ifconfig</li>
+                  <li>traceroute</li>
+                  <li>ping</li>
+                </ul>
+              </article>
+              <article class="skill-card">
+                <h4 data-i18n="g.fw">Güvenlik duvarları</h4>
+                <ul class="chips">
+                  <li>iptables</li>
+                  <li>UFW</li>
+                  <li>firewalld</li>
+                  <li data-i18n="chip.fwpol">güvenlik duvarı politikaları</li>
+                </ul>
+              </article>
+              <article class="skill-card">
+                <h4 data-i18n="g.vpn">VPN</h4>
+                <ul class="chips">
+                  <li>OpenVPN</li>
+                  <li>WireGuard</li>
+                </ul>
+              </article>
+              <article class="skill-card">
+                <h4 data-i18n="g.remote">Uzaktan erişim</h4>
+                <ul class="chips">
+                  <li>OpenSSH</li>
+                  <li>ssh-keygen</li>
+                  <li>ssh-copy-id</li>
+                  <li>scp</li>
+                  <li>rsync</li>
+                  <li>FTP</li>
+                  <li>SFTP</li>
+                </ul>
+              </article>
+              <article class="skill-card">
+                <h4 data-i18n="g.web">Web sunucuları</h4>
+                <ul class="chips">
+                  <li>Apache</li>
+                  <li>Nginx</li>
+                  <li>virtual host</li>
+                  <li>SSL/TLS</li>
+                </ul>
+              </article>
+              <article class="skill-card">
+                <h4 data-i18n="g.mon">İzleme ve yedekleme</h4>
+                <ul class="chips">
+                  <li>glances</li>
+                  <li>vnstat</li>
+                  <li>iotop</li>
+                  <li>free</li>
+                  <li>vmstat</li>
+                  <li>uptime</li>
+                  <li>tar</li>
+                  <li>cron</li>
+                </ul>
+              </article>
+            </div>
+          </section>
+
+          <section class="skill-cat" data-skill-cat="sec">
+            <div class="cat-head">
+              <h3 data-i18n="cat.sec">Siber güvenlik</h3>
+              <p data-i18n="cat.sec.lede">Savunma ve sıkılaştırma ile keşif, trafik analizi ve sızma testi araçlarının adları.</p>
+            </div>
+            <div class="skill-grid">
+              <article class="skill-card">
+                <h4 data-i18n="g.def">Savunma ve sıkılaştırma</h4>
+                <ul class="chips">
+                  <li>fail2ban</li>
+                  <li>AppArmor</li>
+                  <li>SELinux</li>
+                  <li>ClamAV</li>
+                  <li>chkrootkit</li>
+                </ul>
+              </article>
+              <article class="skill-card">
+                <h4 data-i18n="g.tools">Keşif, trafik analizi ve sızma testi</h4>
+                <ul class="chips">
+                  <li>Nmap</li>
+                  <li>Wireshark</li>
+                  <li>Kismet</li>
+                  <li>Maltego</li>
+                  <li>Metasploit</li>
+                  <li>SQLMap</li>
+                  <li>Hydra</li>
+                  <li>John the Ripper</li>
+                  <li>Ettercap</li>
+                </ul>
+              </article>
+            </div>
+          </section>
+
+          <section class="skill-cat" data-skill-cat="soft">
+            <div class="cat-head">
+              <h3 data-i18n="cat.soft">Yazılım, web ve otomasyon</h3>
+              <p data-i18n="cat.soft.lede">Projelerde kullanılan diller, çerçeveler, veri katmanı ve teslimat araçları.</p>
+            </div>
+            <div class="skill-grid">
+              <article class="skill-card">
+                <h4 data-i18n="g.stack">Yazılım yığını</h4>
+                <ul class="chips">
+                  <li>Python</li>
+                  <li>TypeScript</li>
+                  <li>React</li>
+                  <li>Vite</li>
+                  <li>Flask</li>
+                  <li>SQLite</li>
+                  <li>Supabase</li>
+                  <li>HTML5</li>
+                  <li>CSS3</li>
+                  <li>JavaScript (Front-End)</li>
+                  <li>HTML5 Canvas</li>
+                  <li>Git</li>
+                  <li>GitHub Actions</li>
+                  <li>Docker</li>
+                </ul>
+              </article>
+            </div>
+          </section>
+
+          <section class="skill-cat" data-skill-cat="design">
+            <div class="cat-head">
+              <h3 data-i18n="cat.design">Tasarım ve multimedya</h3>
+              <p data-i18n="cat.design.lede">Arayüz, grafik ve hareket işleri için görsel araçlar.</p>
+            </div>
+            <div class="skill-grid">
+              <article class="skill-card">
+                <h4 data-i18n="g.media">Tasarım araçları</h4>
+                <ul class="chips">
+                  <li data-i18n="chip.ps">Adobe Photoshop (İleri)</li>
+                  <li data-i18n="chip.ai">Adobe Illustrator (Orta)</li>
+                  <li data-i18n="chip.ae">Adobe After Effects (Orta)</li>
+                </ul>
+              </article>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="index" aria-hidden="true">02</p>
+          <div>
+            <h2 data-i18n="projects.title">Projeler</h2>
+            <p data-i18n="projects.lede">Herkese açık depolar ve yayınlanmış canlı demolar.</p>
+          </div>
+        </header>
+        <div class="project-grid">
+          <article class="project">
+            <h3><span class="project-index">01</span> secram-pro</h3>
+            <p data-i18n="p1.desc">Debian/Linux üzerinde Nmap tabanlı modüler zafiyet tarama platformu.</p>
+            <ul class="tags">
+              <li>Python</li>
+              <li>PySide6</li>
+              <li>Bash</li>
+              <li>Nmap</li>
+              <li>MIT</li>
+            </ul>
+            <div class="project-actions">
+              <a class="btn btn-solid" href="https://github.com/ramelano/secram-pro" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="action.source">Kaynak</span>
+                <span class="sr-only" data-i18n="action.newtab"> (yeni sekmede açılır)</span>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-arrow"/></svg>
+              </a>
+            </div>
+          </article>
+          <article class="project">
+            <h3><span class="project-index">02</span> marh-lab</h3>
+            <p data-i18n="p2.desc">Admin ve üye panelli, Supabase senkronizasyonlu iş takip ve teklif web uygulaması.</p>
+            <ul class="tags">
+              <li>TypeScript</li>
+              <li>React</li>
+              <li>Vite</li>
+              <li>Supabase</li>
+            </ul>
+            <div class="project-actions">
+              <a class="btn btn-solid" href="https://github.com/ramelano/marh-lab" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="action.source">Kaynak</span>
+                <span class="sr-only" data-i18n="action.newtab"> (yeni sekmede açılır)</span>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-arrow"/></svg>
+              </a>
+              <a class="btn btn-line" href="https://ramelano.github.io/marh-lab/" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="action.live">Canlı demo</span>
+                <span class="sr-only" data-i18n="action.newtab"> (yeni sekmede açılır)</span>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-arrow"/></svg>
+              </a>
+            </div>
+          </article>
+          <article class="project">
+            <h3><span class="project-index">03</span> exif-forensics-tool</h3>
+            <p data-i18n="p3.desc">Görsel dosyalar için EXIF metadata çıkarımı ve inceleme aracı.</p>
+            <ul class="tags">
+              <li>Python</li>
+              <li>MIT</li>
+            </ul>
+            <div class="project-actions">
+              <a class="btn btn-solid" href="https://github.com/ramelano/exif-forensics-tool" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="action.source">Kaynak</span>
+                <span class="sr-only" data-i18n="action.newtab"> (yeni sekmede açılır)</span>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-arrow"/></svg>
+              </a>
+            </div>
+          </article>
+          <article class="project">
+            <h3><span class="project-index">04</span> BinaryPortraitStudio</h3>
+            <p data-i18n="p4.desc">Fotoğrafları ikili (binary) portre sanatına dönüştüren tarayıcı aracı.</p>
+            <ul class="tags">
+              <li>HTML5</li>
+              <li>Canvas</li>
+              <li>JavaScript</li>
+              <li>MIT</li>
+            </ul>
+            <div class="project-actions">
+              <a class="btn btn-solid" href="https://github.com/ramelano/BinaryPortraitStudio" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="action.source">Kaynak</span>
+                <span class="sr-only" data-i18n="action.newtab"> (yeni sekmede açılır)</span>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-arrow"/></svg>
+              </a>
+              <a class="btn btn-line" href="https://ramelano.github.io/BinaryPortraitStudio/" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="action.live">Canlı demo</span>
+                <span class="sr-only" data-i18n="action.newtab"> (yeni sekmede açılır)</span>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-arrow"/></svg>
+              </a>
+            </div>
+          </article>
+          <article class="project">
+            <h3><span class="project-index">05</span> PhantomTrace-v2</h3>
+            <p data-i18n="p5.desc">Takipçi snapshot karşılaştırma ve değişim analizi aracı.</p>
+            <ul class="tags">
+              <li>Python</li>
+              <li>Flask</li>
+              <li>SQLite</li>
+              <li>MIT</li>
+            </ul>
+            <div class="project-actions">
+              <a class="btn btn-solid" href="https://github.com/ramelano/PhantomTrace-v2" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="action.source">Kaynak</span>
+                <span class="sr-only" data-i18n="action.newtab"> (yeni sekmede açılır)</span>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-arrow"/></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="focus">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="index" aria-hidden="true">03</p>
+          <div>
+            <h2 data-i18n="focus.title">Sertifikalar ve odak alanları</h2>
+            <p data-i18n="focus.lede">Teknik sertifikalar, diller ve çalışmanın toplandığı alanlar.</p>
+          </div>
+        </header>
+        <div class="cred-top">
+          <article class="card">
+            <h3 data-i18n="cert.title">Sertifikalar</h3>
+            <ul class="cert-list">
+              <li>Bilgisayar İşletmenliği Sertifikası</li>
+              <li>Adobe After Effects ile Multimedya Tasarımı Sertifikası</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3 data-i18n="lang.title">Diller</h3>
+            <ul class="lang-list">
+              <li data-i18n="lang.tr">Türkçe (Ana dil)</li>
+              <li data-i18n="lang.en">İngilizce (B1 → B2)</li>
+            </ul>
+          </article>
+        </div>
+        <div class="focus-grid">
+          <article class="card">
+            <h3 data-i18n="focus.linux.title">Linux sistem yönetimi</h3>
+            <p data-i18n="focus.linux.text">Dağıtımlar, kabuk betikleri, servisler, depolama ve paketler.</p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="focus.net.title">Ağ ve sunucu</h3>
+            <p data-i18n="focus.net.text">TCP/IP, güvenlik duvarı, VPN, web sunucuları ve SSH.</p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="focus.sec.title">Savunma ve sıkılaştırma</h3>
+            <p data-i18n="focus.sec.text">Erişim sınırları, servis sıkılaştırma ve güvenlik izleme.</p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="focus.web.title">Web ve otomasyon</h3>
+            <p data-i18n="focus.web.text">Python, TypeScript, React ve teslimat araçları.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="index" aria-hidden="true">04</p>
+          <div>
+            <h2 data-i18n="contact.title">İletişim</h2>
+            <p data-i18n="contact.lede">Projeler ve kod GitHub üzerinde.</p>
+          </div>
+        </header>
+        <div class="contact-card">
+          <p class="mini">GitHub</p>
+          <a class="contact-link" href="https://github.com/ramelano" target="_blank" rel="me noopener noreferrer">
+            <span>github.com/ramelano</span>
+            <span class="sr-only" data-i18n="action.newtab"> (yeni sekmede açılır)</span>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© 2026 ramelano</p>
+      <p><a href="LICENSE" data-i18n-aria="footer.license" aria-label="MIT lisansı">MIT</a></p>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
