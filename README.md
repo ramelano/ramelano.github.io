@@ -1,22 +1,21 @@
 # ramelano
 
-Static portfolio published at [ramelano.github.io](https://ramelano.github.io/).
+Portfolio for [ramelano.github.io](https://ramelano.github.io/).
 
-HTML, CSS, and vanilla JavaScript live at the repository root. There is no build step. GitHub Pages serves `main` as-is.
+Vite, React, TypeScript, and Tailwind CSS. Fonts are bundled from `@fontsource` (Manrope and JetBrains Mono, SIL Open Font License). There is no runtime CDN.
 
-The page defaults to Turkish and dark mode. Language and theme controls are in the header.
-
-## Preview locally
+## Scripts
 
 ```bash
-python3 -m http.server 8080
+npm install
+npm run dev
+npm run build
+npm run preview
 ```
 
-Open `http://127.0.0.1:8080/`.
+## Deploy
 
-## Fonts
-
-[Manrope](fonts/OFL-Manrope.txt) and [IBM Plex Mono](fonts/OFL-IBMPlexMono.txt) are bundled under the SIL Open Font License, 1.1.
+`.github/workflows/deploy.yml` builds `dist/` and publishes it with GitHub Pages on every push to `main`. In the repository settings, Pages source should be **GitHub Actions**.
 
 ## License
 

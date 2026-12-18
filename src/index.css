@@ -1,0 +1,114 @@
+@import "tailwindcss";
+@import "@fontsource/manrope/latin-400.css";
+@import "@fontsource/manrope/latin-ext-400.css";
+@import "@fontsource/manrope/latin-500.css";
+@import "@fontsource/manrope/latin-ext-500.css";
+@import "@fontsource/manrope/latin-600.css";
+@import "@fontsource/manrope/latin-ext-600.css";
+@import "@fontsource/manrope/latin-700.css";
+@import "@fontsource/manrope/latin-ext-700.css";
+@import "@fontsource/jetbrains-mono/latin-400.css";
+@import "@fontsource/jetbrains-mono/latin-ext-400.css";
+@import "@fontsource/jetbrains-mono/latin-500.css";
+@import "@fontsource/jetbrains-mono/latin-ext-500.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-zinc-50 font-sans text-zinc-950 antialiased dark:bg-zinc-950 dark:text-zinc-50;
+  }
+
+  ::selection {
+    @apply bg-zinc-900 text-zinc-50 dark:bg-zinc-100 dark:text-zinc-950;
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.dot-grid {
+  background-image: radial-gradient(circle, rgb(24 24 27 / 0.16) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+
+.dark .dot-grid {
+  background-image: radial-gradient(circle, rgb(255 255 255 / 0.16) 1px, transparent 1.2px);
+}
+
+.card-spot {
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgb(24 24 27 / 0.08), transparent 42%);
+}
+
+.dark .card-spot {
+  background: radial-gradient(480px circle at var(--mx, 50%) var(--my, 0%), rgb(255 255 255 / 0.16), transparent 40%);
+}
+
+@property --beam-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes beam-spin {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+.border-beam {
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 0 72%,
+    var(--beam, rgb(255 255 255 / 0.9)) 86%,
+    transparent 100%
+  );
+  animation: beam-spin 3.6s linear infinite;
+  padding: 1px;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.caret {
+  animation: caret-blink 1s steps(1) infinite;
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
