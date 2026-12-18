@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      try {
+        var theme = localStorage.getItem("ramelano-theme");
+        var language = localStorage.getItem("ramelano-lang");
+        if (theme === "light") document.documentElement.classList.remove("dark");
+        if (language === "en" || language === "tr") document.documentElement.lang = language;
+      } catch (error) {}
+    </script>
+    <title>ramelano — Linux, ağ ve güvenlik</title>
+    <meta
+      id="meta-desc"
+      name="description"
+      content="ramelano portföyü: Linux sistem yönetimi, ağ, siber güvenlik, web geliştirme ve herkese açık projeler."
+    />
+    <meta name="author" content="ramelano" />
+    <meta id="theme-color" name="theme-color" content="#09090b" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://ramelano.github.io/" />
+    <meta id="og-title" property="og:title" content="ramelano — Linux, ağ ve güvenlik" />
+    <meta
+      id="og-desc"
+      property="og:description"
+      content="ramelano portföyü: Linux sistem yönetimi, ağ, siber güvenlik, web geliştirme ve herkese açık projeler."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ramelano.github.io/" />
+    <meta id="og-locale" property="og:locale" content="tr_TR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "name": "ramelano",
+        "url": "https://ramelano.github.io/",
+        "inLanguage": ["tr", "en"],
+        "mainEntity": {
+          "@type": "Person",
+          "name": "ramelano",
+          "url": "https://github.com/ramelano",
+          "sameAs": ["https://github.com/ramelano"]
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
