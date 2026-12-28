@@ -88,6 +88,10 @@ export const skills: Skill[] = [
     "Flask",
     "SQLite",
     "Supabase",
+    "PostgreSQL",
+    "Vitest",
+    "Playwright",
+    "PDF.js",
     "HTML5",
     "CSS3",
     "JavaScript (Front-End)",
@@ -107,7 +111,8 @@ export function skillLabel(skill: Skill, lang: "tr" | "en") {
 }
 
 export function skillMatches(skill: Skill, query: string) {
-  const q = query.trim().toLocaleLowerCase("tr");
+  const q = query.trim();
   if (!q) return true;
-  return `${skill.tr} ${skill.en}`.toLocaleLowerCase("tr").includes(q);
+  const labels = `${skill.tr} ${skill.en}`;
+  return ["tr", "en"].some((locale) => labels.toLocaleLowerCase(locale).includes(q.toLocaleLowerCase(locale)));
 }

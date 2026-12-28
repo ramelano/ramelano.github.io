@@ -5,7 +5,7 @@ import { domains, groupsByDomain, skillLabel, skillMatches, skills } from "@/con
 import type { Domain } from "@/content/types";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+
 import { useSite } from "@/lib/site";
 
 const tabs: { id: "all" | Domain; key: "tabAll" | "tabLinux" | "tabNet" | "tabSec" | "tabSoft" | "tabDesign" }[] = [
@@ -28,7 +28,7 @@ function toneFor(domain: Domain, group: string) {
 
 export function SkillsSection() {
   const { t, lang } = useSite();
-  const [tab, setTab] = useState("all");
+  const [tab, setTab] = useState("software");
   const [query, setQuery] = useState("");
 
   const visibleDomains = domains.filter((domain) => tab === "all" || tab === domain);
@@ -43,15 +43,15 @@ export function SkillsSection() {
           <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">{t("skillsTitle")}</h2>
           <p className="mt-3 text-zinc-600 dark:text-zinc-400">{t("skillsLede")}</p>
         </div>
-        <Tabs value={tab} onValueChange={setTab} className="mt-8">
+        <div className="mt-8">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-            <TabsList aria-label={t("filtersLabel")}>
+            <div role="group" aria-label={t("filtersLabel")} className="flex flex-wrap gap-1 rounded-xl bg-zinc-200/70 p-1 dark:bg-white/5">
               {tabs.map((item) => (
-                <TabsTrigger key={item.id} value={item.id}>
+                <button type="button" key={item.id} aria-pressed={tab === item.id} onClick={() => setTab(item.id)} className={`min-h-10 rounded-lg px-3 text-sm font-medium ${tab === item.id ? "bg-white text-zinc-950 shadow-sm dark:bg-zinc-100" : "text-zinc-700 hover:bg-white/50 dark:text-zinc-300 dark:hover:bg-white/10"}`}>
                   {t(item.key)}
-                </TabsTrigger>
+                </button>
               ))}
-            </TabsList>
+            </div>
             <div className="relative w-full lg:max-w-xs">
               <label htmlFor="skill-search" className="sr-only">
                 {t("searchLabel")}
@@ -110,7 +110,7 @@ export function SkillsSection() {
               );
             })}
           </div>
-        </Tabs>
+        </div>
       </div>
     </section>
   );

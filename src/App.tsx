@@ -19,8 +19,8 @@ export default function App() {
       <SiteHeader />
       <main id="main" tabIndex={-1}>
         <Hero />
-        <SkillsSection />
         <ProjectsSection />
+        <SkillsSection />
         <CredentialsSection />
         <ContactSection />
       </main>

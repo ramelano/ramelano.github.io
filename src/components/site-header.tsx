@@ -4,8 +4,8 @@ import { Button } from "@/components/ui/button";
 import { useSite } from "@/lib/site";
 
 const links = [
-  ["navSkills", "#skills"],
   ["navProjects", "#projects"],
+  ["navSkills", "#skills"],
   ["navCerts", "#focus"],
   ["navContact", "#contact"],
 ] as const;

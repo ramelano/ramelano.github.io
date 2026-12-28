@@ -9,7 +9,7 @@ const focusRows = [
   ["design", "Photoshop · Illustrator · After Effects"],
 ] as const;
 
-const stack = ["Python", "TypeScript", "React", "Vite", "Flask", "Docker"];
+const stack = ["TypeScript", "React", "Supabase", "Python", "Linux", "GitHub Actions"];
 
 type Command = "whoami" | "focus" | "stack";
 

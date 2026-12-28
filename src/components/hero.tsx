@@ -7,6 +7,7 @@ import { useSite } from "@/lib/site";
 
 export function Hero() {
   const { t } = useSite();
+  const [terminalOpen, setTerminalOpen] = useState(false);
   const [spot, setSpot] = useState({ x: "50%", y: "18%" });
 
   return (
@@ -29,7 +30,7 @@ export function Hero() {
           background: `radial-gradient(520px circle at ${spot.x} ${spot.y}, rgba(255,255,255,0.08), transparent 45%)`,
         }}
       />
-      <div className="relative mx-auto grid w-full max-w-6xl items-center gap-12 px-5 py-16 sm:px-6 lg:grid-cols-[1.12fr_0.88fr] lg:py-24">
+      <div className="relative mx-auto grid w-full max-w-6xl items-center gap-7 px-5 py-10 sm:px-6 lg:grid-cols-[1.12fr_0.88fr] lg:gap-12 lg:py-16">
         <div>
           <p className="inline-flex rounded-full border border-zinc-300 bg-white/70 px-3 py-1 font-mono text-xs text-zinc-600 dark:border-white/15 dark:bg-white/5 dark:text-zinc-300">
             {t("heroPill")}
@@ -39,9 +40,14 @@ export function Hero() {
             {t("heroRole")}
           </p>
           <p className="mt-4 max-w-xl text-base leading-7 text-zinc-600 dark:text-zinc-400">{t("heroLede")}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-7 flex flex-wrap gap-3">
             <Button asChild>
               <a href="#projects">{t("heroProjects")}</a>
+            </Button>
+            <Button variant="outline" asChild>
+              <a href="https://ramelano.github.io/cametrik/" target="_blank" rel="noreferrer noopener">
+                Cametrik <ArrowUpRight /><span className="sr-only">{t("newTab")}</span>
+              </a>
             </Button>
             <Button variant="outline" asChild>
               <a href="https://github.com/ramelano" target="_blank" rel="me noreferrer noopener">
@@ -53,7 +59,14 @@ export function Hero() {
             </Button>
           </div>
         </div>
-        <TerminalCard />
+        <div>
+          <Button variant="outline" className="w-full lg:hidden" aria-expanded={terminalOpen} aria-controls="hero-terminal" onClick={() => setTerminalOpen(open => !open)}>
+            <span className="font-mono" aria-hidden="true">{terminalOpen ? "−" : "+"}</span>{t("heroTerminal")}
+          </Button>
+          <div id="hero-terminal" className={terminalOpen ? "mt-3 lg:mt-0" : "hidden lg:block"}>
+            <TerminalCard />
+          </div>
+        </div>
       </div>
     </section>
   );

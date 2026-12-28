@@ -11,6 +11,7 @@ export type Skill = {
 
 export type Project = {
   slug: string;
+  title: string;
   index: string;
   href: string;
   live?: string;
